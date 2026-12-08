@@ -337,7 +337,7 @@
     },
     "**": {
       "signature": "base ** exponent",
-      "summary": "Raise a number to a power. Integer and floating-point operands are supported by the native runtime.",
+      "summary": "Raise a number to a power. Int ** Int is an Int and faults with `arithmetic` on a negative exponent or overflow; with a Float operand the result is a Float.",
       "example": "print(2 ** 3); // 8"
     }
   },

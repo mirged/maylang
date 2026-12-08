@@ -136,5 +136,5 @@
 - `=>` example: `print(map([1, 2], |x: Any| -> Any { return x + 1; }));`.
 - **->** — `fun name(...) -> Type { ... }` — Declare the required return type of a named or anonymous function. Use explicit return statements in its body.
 - `->` example: `fun answer() -> Int { return 42 }`.
-- ****** — `base ** exponent` — Raise a number to a power. Integer and floating-point operands are supported by the native runtime.
+- ****** — `base ** exponent` — Raise a number to a power. Int ** Int is an Int and faults with `arithmetic` on a negative exponent or overflow; with a Float operand the result is a Float.
 - `**` example: `print(2 ** 3);`.

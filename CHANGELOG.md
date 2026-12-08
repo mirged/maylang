@@ -1,5 +1,12 @@
 # Unreleased
 
+## Breaking changes
+
+- `Int ** Int` with a negative exponent raises a catchable `arithmetic` fault
+  instead of returning a Float, so a binding that strict typing calls `Int`
+  always holds an Int ([#140](https://github.com/mirged/maylang/issues/140)).
+  Write a Float operand, such as `2.0 ** -1`, for a fractional result.
+
 # Maylang 0.15.3 — Fern
 
 Released 2026-11-26 UTC. A patch release with the fixes from the language

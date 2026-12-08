@@ -398,7 +398,7 @@ let LS_REFERENCE: Any = {
     },
     "**": {
         "signature": "base ** exponent",
-        "docs": "Raise a number to a power. Integer and floating-point operands are supported by the native runtime.\n\n**Example**\n```may\nprint(2 ** 3); // 8\n```",
+        "docs": "Raise a number to a power. Int ** Int is an Int and faults with `arithmetic` on a negative exponent or overflow; with a Float operand the result is a Float.\n\n**Example**\n```may\nprint(2 ** 3); // 8\n```",
         "params": [],
         "parameterDocs": {}
     },
