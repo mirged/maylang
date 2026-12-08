@@ -22,6 +22,7 @@ CASES.update({
  'float_int_range': ('for x in [1.0e300, -1.0e300, 1.0e19, sqrt(-1.0), 9223372036854775808.0, 1.0e308 * 10.0] { print(may { trunc(x) } otherwise { err.kind }, may { int(x) } otherwise { err.kind }); }', 'arithmetic arithmetic\n'*6),
  'float_int_limits': ('print(trunc(-9223372036854775808.0), int(9223372036854774784.0), int(-2.9), trunc(1.0e18));', '-9223372036854775808 9223372036854774784 -2 1000000000000000000\n'),
  'float_rounding_floats': ('print(floor(1.0e300) == 1.0e300, floor(2.5), ceil(-2.5), round(-2.5), round(2.5), type(floor(3)), int(floor(-2.5)));', 'true 2.0 -2.0 -2.0 3.0 Float -3\n'),
+ 'int_power_negative_exponent': ('for e in [-1, -2, -63] { for b in [2, 1, -1, 0] { print(may { b ** e } otherwise { err.kind }); } } print(2 ** 0, 0 ** 0, (-3) ** 3, 2.0 ** -1, 2 ** -1.0, may { 2 ** 63 } otherwise { err.kind }, may { (-2) ** 64 } otherwise { err.kind }, (-2) ** 63);', 'arithmetic\n'*12 + '1 1 -27 0.5 0.5 arithmetic arithmetic -9223372036854775808\n'),
  'float_large_mantissa': ('print(100000000000000000000.0 > 1.0);', 'true\n'),
 })
 FIXTURES = {'module_select.may': 'pub let value=7; pub let other=9;\n'}

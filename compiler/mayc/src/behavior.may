@@ -168,7 +168,7 @@ fun behavior_node(node: Any, locals: Any, functions: Any) -> Any {
     if (k == E_POW) {
         behavior_node(node.left, locals, functions); behavior_node(node.right, locals, functions);
         // With a Float operand `**` is the total pow; Int ** Int multiplies with
-        // overflow faults and yields a Float for a negative exponent.
+        // overflow and negative-exponent faults (#140).
         if (not behavior_float_power(node, locals, functions)) {
             return behavior_error(node.span, "`**` requires a Float operand and an Int or Float other operand whose types the behavior checker can establish");
         }

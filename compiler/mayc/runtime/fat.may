@@ -1632,9 +1632,11 @@ fun rt_powf(at: Any, a: Any, bt: Any, b: Any) -> Any {
 }
 
 // Int ** Int by squaring with checked multiplication: at most 64 rounds for
-// any exponent, with bases 0, 1 and -1 answered directly (#165).
+// any exponent, with bases 0, 1 and -1 answered directly (#165). A negative
+// exponent is an arithmetic fault, so the result is always an Int (#140).
 fun rt_pow(at: Any, a: Any, bt: Any, b: Any) -> Any {
-    if (at == 2 and bt == 2 and b >= 0) {
+    if (at == 2 and bt == 2 and b < 0) { return rt_failarith(rt_from(addr("negative exponent in Int ** Int"), 31)); }
+    if (at == 2 and bt == 2) {
         RTAG = 2;
         if (b == 0) { return 1; }
         if (a == 0 or a == 1) { return a; }

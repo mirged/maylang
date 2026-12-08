@@ -41,7 +41,7 @@ while (k < 5000) {
 }
 print("harmonic", fsum);
 
-print("pow", 2 ** 10, 2 ** -2, 4 ** 0.5, 3 ** 3);
+print("pow", 2 ** 10, 2.0 ** -2, 4 ** 0.5, 3 ** 3);
 print("overflow", may { 100000000000000000 * 100 } otherwise { err.kind });
 print("divzero", may { 7 / 0 } otherwise { err.kind });
 
